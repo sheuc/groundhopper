@@ -19,7 +19,7 @@ Groundhopper allows users to build a personal database of football stadiums and 
 
 The application will store information locally using CSV files, allowing users to keep their groundhopping history between sessions.
 
-![System Design](docs/System-Diagram.md)
+See the [System Design](docs/System-Diagram.md) and [Development Plan](docs/Development-Plan.md) for more detail.
 
 ## Tech Stack
 
