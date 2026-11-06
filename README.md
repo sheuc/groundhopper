@@ -23,7 +23,7 @@ See the [System Design](docs/System-Diagram.md) and [Development Plan](docs/Deve
 
 ## Tech Stack
 
-- **Language:** Java 25
+- **Language:** Java 21
 - **Libraries:** Java standard library (ArrayList, HashMap, LocalDate, File I/O, etc.)
 - **External tools:** Git, GitHub, Visual Studio Code
 - **Data Storage:** CSV files
