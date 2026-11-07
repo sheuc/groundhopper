@@ -207,10 +207,10 @@ Each milestone should represent a meaningful improvement and should generally re
 - [x] Create Stadium.java.
 - [x] Add stadium fields and constructor.
 - [x] Add stadium getters and setters.
-- [ ] Create Visit.java.
-- [ ] Add visit fields and constructor.
-- [ ] Add visit getters.
-- [ ] Test object creation.
+- [x] Create Visit.java.
+- [x] Add visit fields and constructor.
+- [x] Add visit getters.
+- [x] Test object creation.
 
 ### Milestone 3: Main Application
 
