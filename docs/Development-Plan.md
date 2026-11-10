@@ -214,13 +214,13 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 3: Main Application
 
-- [ ] Create Main.java.
-- [ ] Create terminal-based main menu.
-- [ ] Add options for stadium management.
-- [ ] Add options for visit management.
-- [ ] Add statistics option.
-- [ ] Add exit option.
-- [ ] Handle invalid menu selections.
+- [x] Create Main.java.
+- [x] Create terminal-based main menu.
+- [x] Add options for stadium management.
+- [x] Add options for visit management.
+- [x] Add statistics option.
+- [x] Add exit option.
+- [x] Handle invalid menu selections.
 
 ### Milestone 4: Stadium Management
 
