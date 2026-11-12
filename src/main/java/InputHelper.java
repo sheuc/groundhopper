@@ -50,7 +50,58 @@ public class InputHelper {
 
     /** Reads a whole number that is zero or greater. */
     public int readNonNegativeInt(String prompt) {
-        return readIntInRange(prompt, 0, Integer.MAX_VALUE);
+        while (true) {
+            Integer number = parseNonNegative(readOptional(prompt));
+            if (number != null) {
+                return number;
+            }
+            System.out.println("Please enter a whole number that is 0 or greater.");
+        }
+    }
+
+    /** Returns the number if the text is a whole number that is 0 or greater, otherwise null. */
+    private Integer parseNonNegative(String text) {
+        try {
+            int number = Integer.parseInt(text);
+            return number >= 0 ? number : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** Asks a yes/no question. Returns true for yes. */
+    public boolean readYesNo(String prompt) {
+        while (true) {
+            String value = readOptional(prompt + " (y/n): ").toLowerCase();
+            if (value.equals("y") || value.equals("yes")) {
+                return true;
+            }
+            if (value.equals("n") || value.equals("no")) {
+                return false;
+            }
+            System.out.println("Please answer y or n.");
+        }
+    }
+
+    /** Reads text; pressing Enter without typing keeps the current value. */
+    public String readTextOrKeep(String label, String currentValue) {
+        String value = readOptional(label + " [" + currentValue + "]: ");
+        return value.isEmpty() ? currentValue : value;
+    }
+
+    /** Reads a nonnegative number; pressing Enter without typing keeps the current value. */
+    public int readNonNegativeIntOrKeep(String label, int currentValue) {
+        while (true) {
+            String value = readOptional(label + " [" + currentValue + "]: ");
+            if (value.isEmpty()) {
+                return currentValue;
+            }
+            Integer number = parseNonNegative(value);
+            if (number != null) {
+                return number;
+            }
+            System.out.println("Please enter a whole number that is 0 or greater.");
+        }
     }
 
     /** Reads a date in yyyy-MM-dd format. Rejects impossible dates like 2026-02-30. */

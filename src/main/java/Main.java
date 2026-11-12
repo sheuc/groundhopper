@@ -3,14 +3,17 @@ import java.util.Scanner;
 
 public class Main {
     private final InputHelper input;
+    private final StadiumManager stadiumManager;
 
-    public Main(InputHelper input) {
+    public Main(InputHelper input, StadiumManager stadiumManager) {
         this.input = input;
+        this.stadiumManager = stadiumManager;
     }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Main app = new Main(new InputHelper(scanner));
+        InputHelper input = new InputHelper(scanner);
+        Main app = new Main(input, new StadiumManager(input));
         try {
             app.run();
         } catch (NoSuchElementException e) {
@@ -60,7 +63,11 @@ public class Main {
 
             int choice = input.readIntInRange("Choose an option: ", 0, 5);
             switch (choice) {
-                case 1, 2, 3, 4, 5 -> notYetAvailable();
+                case 1 -> stadiumManager.addStadium();
+                case 2 -> stadiumManager.displayAllStadiums();
+                case 3 -> stadiumManager.searchStadiums();
+                case 4 -> stadiumManager.editStadium();
+                case 5 -> stadiumManager.removeStadium();
                 case 0 -> inMenu = false;
             }
         }

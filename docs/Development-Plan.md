@@ -224,13 +224,13 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 4: Stadium Management
 
-- [ ] Create StadiumManager.java.
-- [ ] Add new stadiums.
-- [ ] Display all stadiums.
-- [ ] Search for a stadium.
-- [ ] Edit stadium information.
-- [ ] Remove stadiums.
-- [ ] Prevent duplicate stadium entries.
+- [x] Create StadiumManager.java.
+- [x] Add new stadiums.
+- [x] Display all stadiums.
+- [x] Search for a stadium.
+- [x] Edit stadium information.
+- [x] Remove stadiums.
+- [x] Prevent duplicate stadium entries.
 
 ### Milestone 5: Match Visit Tracking
 
