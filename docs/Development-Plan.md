@@ -234,14 +234,14 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 5: Match Visit Tracking
 
-- [ ] Create VisitManager.java.
-- [ ] Record a match visit.
-- [ ] Select an existing stadium.
-- [ ] Enter match information.
-- [ ] Add atmosphere and stadium ratings.
-- [ ] Add overall experience rating.
-- [ ] Add optional personal notes.
-- [ ] Display recorded visits.
+- [x] Create VisitManager.java.
+- [x] Record a match visit.
+- [x] Select an existing stadium.
+- [x] Enter match information.
+- [x] Add atmosphere and stadium ratings.
+- [x] Add overall experience rating.
+- [x] Add optional personal notes.
+- [x] Display recorded visits.
 
 ### Milestone 6: Data Storage
 

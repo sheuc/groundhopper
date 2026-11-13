@@ -4,16 +4,22 @@ import java.util.Scanner;
 public class Main {
     private final InputHelper input;
     private final StadiumManager stadiumManager;
+    private final VisitManager visitManager;
 
-    public Main(InputHelper input, StadiumManager stadiumManager) {
+    public Main(InputHelper input, StadiumManager stadiumManager, VisitManager visitManager) {
         this.input = input;
         this.stadiumManager = stadiumManager;
+        this.visitManager = visitManager;
     }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         InputHelper input = new InputHelper(scanner);
-        Main app = new Main(input, new StadiumManager(input));
+        StadiumManager stadiumManager = new StadiumManager(input);
+        VisitManager visitManager = new VisitManager(input, stadiumManager);
+        // A stadium with recorded visits can't be removed.
+        stadiumManager.setStadiumHasVisits(visitManager::hasVisitsForStadium);
+        Main app = new Main(input, stadiumManager, visitManager);
         try {
             app.run();
         } catch (NoSuchElementException e) {
@@ -84,7 +90,8 @@ public class Main {
 
             int choice = input.readIntInRange("Choose an option: ", 0, 2);
             switch (choice) {
-                case 1, 2 -> notYetAvailable();
+                case 1 -> visitManager.recordVisit();
+                case 2 -> visitManager.displayAllVisits();
                 case 0 -> inMenu = false;
             }
         }
