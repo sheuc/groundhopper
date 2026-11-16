@@ -28,7 +28,7 @@ The following constraints define the scope of the initial version.
 
 ### Technical Constraints
 
-- Programming language: Java 25.
+- Programming language: Java 21.
 - Development environment: Visual Studio Code.
 - Version control: Git and GitHub.
 - Data storage: Local CSV files.
