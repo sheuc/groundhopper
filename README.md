@@ -33,8 +33,8 @@ See the [System Design](docs/System-Diagram.md) and [Development Plan](docs/Deve
 The application is currently in development. Setup instructions will be added once the initial version is complete.
 
 ```bash
-git clone https://github.com/ChesterSheu/Groundhopper.git
-cd Groundhopper
+git clone https://github.com/sheuc/groundhopper.git
+cd groundhopper
 ```
 
 ## Usage
@@ -57,4 +57,4 @@ Usage instructions and examples will be added once the application is functional
 
 Chester Sheu
 
-[GitHub Profile](https://github.com/ChesterSheu)
+[GitHub Profile](https://github.com/sheuc)
