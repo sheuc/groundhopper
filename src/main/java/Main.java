@@ -1,5 +1,9 @@
+import java.nio.charset.Charset;
+import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Main {
     private final InputHelper input;
@@ -13,12 +17,27 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, inputCharset());
         InputHelper input = new InputHelper(scanner);
         StadiumManager stadiumManager = new StadiumManager(input);
         VisitManager visitManager = new VisitManager(input, stadiumManager);
         // A stadium with recorded visits can't be removed.
         stadiumManager.setStadiumHasVisits(visitManager::hasVisitsForStadium);
+
+        // Load saved data (the data folder is relative to where the program is run).
+        FileManager fileManager = new FileManager(Path.of("data"));
+        fileManager.createFilesIfMissing();
+        stadiumManager.loadStadiums(fileManager.loadStadiums());
+        Set<Integer> stadiumIds = new HashSet<>();
+        for (Stadium stadium : stadiumManager.getStadiums()) {
+            stadiumIds.add(stadium.getStadiumId());
+        }
+        visitManager.loadVisits(fileManager.loadVisits(stadiumIds));
+
+        // Save after every change so nothing is lost if the program closes unexpectedly.
+        stadiumManager.setOnChange(() -> fileManager.saveStadiums(stadiumManager.getStadiums()));
+        visitManager.setOnChange(() -> fileManager.saveVisits(visitManager.getVisits()));
+
         Main app = new Main(input, stadiumManager, visitManager);
         try {
             app.run();
@@ -29,11 +48,29 @@ public class Main {
         }
     }
 
+    /**
+     * Uses the terminal's own input encoding so accented letters typed on Windows
+     * are read correctly. Falls back to the Java default if it isn't available.
+     */
+    private static Charset inputCharset() {
+        String name = System.getProperty("stdin.encoding");
+        if (name != null) {
+            try {
+                return Charset.forName(name);
+            } catch (IllegalArgumentException e) {
+                // Unknown encoding name: use the default below.
+            }
+        }
+        return Charset.defaultCharset();
+    }
+
     private void run() {
         System.out.println("=================================");
         System.out.println("   GROUNDHOPPER");
         System.out.println("   Football stadium tracker");
         System.out.println("=================================");
+        System.out.println("Loaded " + stadiumManager.getStadiums().size() + " stadium(s) and "
+                + visitManager.getVisits().size() + " visit(s).");
 
         boolean running = true;
         while (running) {

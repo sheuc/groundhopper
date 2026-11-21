@@ -9,6 +9,10 @@ target/
 *.jar
 *.war
 
+# Temporary and backup files written by FileManager
+data/*.tmp
+data/*.bak
+
 # Crash logs
 hs_err_pid*.log
 replay_pid*.log

@@ -14,9 +14,26 @@ public class VisitManager {
     private final StadiumManager stadiumManager;
     private int nextVisitId = 1;
 
+    // Runs after every change to the visit list. Main uses it to save to disk.
+    private Runnable onChange = () -> { };
+
     public VisitManager(InputHelper input, StadiumManager stadiumManager) {
         this.input = input;
         this.stadiumManager = stadiumManager;
+    }
+
+    public void setOnChange(Runnable onChange) {
+        this.onChange = onChange;
+    }
+
+    /** Replaces all visits with previously saved ones. New IDs continue after the highest loaded ID. */
+    public void loadVisits(List<Visit> loadedVisits) {
+        visits.clear();
+        visits.addAll(loadedVisits);
+        nextVisitId = 1;
+        for (Visit visit : visits) {
+            nextVisitId = Math.max(nextVisitId, visit.getVisitId() + 1);
+        }
     }
 
     public List<Visit> getVisits() {
@@ -65,6 +82,7 @@ public class VisitManager {
         Visit visit = new Visit(nextVisitId++, stadium.getStadiumId(), matchDate, homeTeam, awayTeam,
                 competition, score, atmosphereRating, stadiumRating, overallRating, notes);
         visits.add(visit);
+        onChange.run();
         System.out.println("Recorded visit " + visit.getVisitId() + ": " + homeTeam + " vs " + awayTeam
                 + " at " + stadium.getName() + ".");
     }

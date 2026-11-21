@@ -17,12 +17,29 @@ public class StadiumManager {
     // VisitManager exists, so a stadium with visits can't be removed.
     private IntPredicate stadiumHasVisits = stadiumId -> false;
 
+    // Runs after every add, edit, or remove. Main uses it to save to disk.
+    private Runnable onChange = () -> { };
+
     public StadiumManager(InputHelper input) {
         this.input = input;
     }
 
     public void setStadiumHasVisits(IntPredicate stadiumHasVisits) {
         this.stadiumHasVisits = stadiumHasVisits;
+    }
+
+    public void setOnChange(Runnable onChange) {
+        this.onChange = onChange;
+    }
+
+    /** Replaces all stadiums with previously saved ones. New IDs continue after the highest loaded ID. */
+    public void loadStadiums(List<Stadium> loadedStadiums) {
+        stadiums.clear();
+        stadiums.addAll(loadedStadiums);
+        nextStadiumId = 1;
+        for (Stadium stadium : stadiums) {
+            nextStadiumId = Math.max(nextStadiumId, stadium.getStadiumId() + 1);
+        }
     }
 
     public List<Stadium> getStadiums() {
@@ -59,7 +76,8 @@ public class StadiumManager {
 
         Stadium stadium = new Stadium(nextStadiumId++, name, city, country, homeClub, capacity);
         stadiums.add(stadium);
-        System.out.println("Added " + stadium.getName() + " (ID " + stadium.getStadiumId() + ").");
+        onChange.run();
+        System.out.println("Added" + stadium.getName() + " (ID " + stadium.getStadiumId() + ").");
     }
 
     public void displayAllStadiums() {
@@ -123,7 +141,8 @@ public class StadiumManager {
         stadium.setCountry(country);
         stadium.setHomeClub(homeClub);
         stadium.setCapacity(capacity);
-        System.out.println("Updated " + stadium.getName() + ".");
+        onChange.run();
+        System.out.println("Updated" + stadium.getName() + ".");
     }
 
     public void removeStadium() {
@@ -142,7 +161,8 @@ public class StadiumManager {
 
         if (input.readYesNo("Remove " + stadium.getName() + " (" + stadium.getCity() + ")?")) {
             stadiums.remove(stadium);
-            System.out.println("Removed " + stadium.getName() + ".");
+            onChange.run();
+            System.out.println("Removed" + stadium.getName() + ".");
         } else {
             System.out.println("Cancelled. Nothing was removed.");
         }

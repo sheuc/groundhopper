@@ -245,14 +245,14 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 6: Data Storage
 
-- [ ] Create FileManager.java.
-- [ ] Create stadiums.csv.
-- [ ] Create visits.csv.
-- [ ] Save stadium information.
-- [ ] Save visit information.
-- [ ] Load information when the application starts.
-- [ ] Handle missing or empty files.
-- [ ] Verify that information persists after restarting.
+- [x] Create FileManager.java.
+- [x] Create stadiums.csv.
+- [x] Create visits.csv.
+- [x] Save stadium information.
+- [x] Save visit information.
+- [x] Load information when the application starts.
+- [x] Handle missing or empty files.
+- [x] Verify that information persists after restarting.
 
 ### Milestone 7: Visit History
 
