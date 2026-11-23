@@ -256,12 +256,12 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 7: Visit History
 
-- [ ] Display complete visit history.
-- [ ] Search visits by team or stadium.
-- [ ] Filter visits by country.
-- [ ] Filter visits by competition.
-- [ ] Sort visits by date.
-- [ ] Allow users to edit and remove visits.
+- [x] Display complete visit history.
+- [x] Search visits by team or stadium.
+- [x] Filter visits by country.
+- [x] Filter visits by competition.
+- [x] Sort visits by date.
+- [x] Allow users to edit and remove visits.
 
 ### Milestone 8: Statistics and Rankings
 

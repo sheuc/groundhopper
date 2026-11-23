@@ -104,6 +104,40 @@ public class InputHelper {
         }
     }
 
+    /** Reads a whole number in a range; pressing Enter without typing keeps the current value. */
+    public int readIntInRangeOrKeep(String label, int currentValue, int min, int max) {
+        while (true) {
+            String value = readOptional(label + " [" + currentValue + "]: ");
+            if (value.isEmpty()) {
+                return currentValue;
+            }
+            try {
+                int number = Integer.parseInt(value);
+                if (number >= min && number <= max) {
+                    return number;
+                }
+            } catch (NumberFormatException e) {
+                // Falls through to the error message below.
+            }
+            System.out.println("Please enter a whole number from " + min + " to " + max + ".");
+        }
+    }
+
+    /** Reads a yyyy-MM-dd date; pressing Enter without typing keeps the current date. */
+    public LocalDate readDateOrKeep(String label, LocalDate currentValue) {
+        while (true) {
+            String value = readOptional(label + " [" + currentValue + "] (yyyy-MM-dd): ");
+            if (value.isEmpty()) {
+                return currentValue;
+            }
+            try {
+                return LocalDate.parse(value);
+            } catch (DateTimeParseException e) {
+                System.out.println("Please enter a valid date as yyyy-MM-dd (for example 2026-03-14).");
+            }
+        }
+    }
+
     /** Reads a date in yyyy-MM-dd format. Rejects impossible dates like 2026-02-30. */
     public LocalDate readDate(String prompt) {
         while (true) {

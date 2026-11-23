@@ -123,12 +123,24 @@ public class Main {
             System.out.println("--- Visits ---");
             System.out.println("1. Record a visit");
             System.out.println("2. View all visits");
+            System.out.println("3. Search visits by team or stadium");
+            System.out.println("4. Filter visits by country");
+            System.out.println("5. Filter visits by competition");
+            System.out.println("6. Sort visits by date");
+            System.out.println("7. Edit a visit");
+            System.out.println("8. Remove a visit");
             System.out.println("0. Back to main menu");
 
-            int choice = input.readIntInRange("Choose an option: ", 0, 2);
+            int choice = input.readIntInRange("Choose an option: ", 0, 8);
             switch (choice) {
                 case 1 -> visitManager.recordVisit();
                 case 2 -> visitManager.displayAllVisits();
+                case 3 -> visitManager.searchVisits();
+                case 4 -> visitManager.filterByCountry();
+                case 5 -> visitManager.filterByCompetition();
+                case 6 -> visitManager.sortVisitsByDate();
+                case 7 -> visitManager.editVisit();
+                case 8 -> visitManager.removeVisit();
                 case 0 -> inMenu = false;
             }
         }
