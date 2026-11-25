@@ -265,12 +265,12 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 8: Statistics and Rankings
 
-- [ ] Create StatisticsManager.java.
-- [ ] Calculate total stadiums visited.
-- [ ] Calculate total matches attended.
-- [ ] Calculate average ratings.
-- [ ] Display highest-rated stadiums.
-- [ ] Display useful groundhopping statistics.
+- [x] Create StatisticsManager.java.
+- [x] Calculate total stadiums visited.
+- [x] Calculate total matches attended.
+- [x] Calculate average ratings.
+- [x] Display highest-rated stadiums.
+- [x] Display useful groundhopping statistics.
 
 ### Milestone 9: Validation and Testing
 

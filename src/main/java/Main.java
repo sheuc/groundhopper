@@ -9,11 +9,14 @@ public class Main {
     private final InputHelper input;
     private final StadiumManager stadiumManager;
     private final VisitManager visitManager;
+    private final StatisticsManager statisticsManager;
 
-    public Main(InputHelper input, StadiumManager stadiumManager, VisitManager visitManager) {
+    public Main(InputHelper input, StadiumManager stadiumManager, VisitManager visitManager,
+                StatisticsManager statisticsManager) {
         this.input = input;
         this.stadiumManager = stadiumManager;
         this.visitManager = visitManager;
+        this.statisticsManager = statisticsManager;
     }
 
     public static void main(String[] args) {
@@ -38,7 +41,8 @@ public class Main {
         stadiumManager.setOnChange(() -> fileManager.saveStadiums(stadiumManager.getStadiums()));
         visitManager.setOnChange(() -> fileManager.saveVisits(visitManager.getVisits()));
 
-        Main app = new Main(input, stadiumManager, visitManager);
+        StatisticsManager statisticsManager = new StatisticsManager(stadiumManager, visitManager);
+        Main app = new Main(input, stadiumManager, visitManager, statisticsManager);
         try {
             app.run();
         } catch (NoSuchElementException e) {
@@ -85,7 +89,7 @@ public class Main {
             switch (choice) {
                 case 1 -> stadiumMenu();
                 case 2 -> visitMenu();
-                case 3 -> showStatistics();
+                case 3 -> statisticsMenu();
                 case 0 -> running = false;
             }
         }
@@ -146,11 +150,21 @@ public class Main {
         }
     }
 
-    private void showStatistics() {
-        notYetAvailable();
-    }
+    private void statisticsMenu() {
+        boolean inMenu = true;
+        while (inMenu) {
+            System.out.println();
+            System.out.println("--- Statistics ---");
+            System.out.println("1. Overview");
+            System.out.println("2. Stadium rankings");
+            System.out.println("0. Back to main menu");
 
-    private void notYetAvailable() {
-        System.out.println("This feature is not available yet.");
+            int choice = input.readIntInRange("Choose an option: ", 0, 2);
+            switch (choice) {
+                case 1 -> statisticsManager.displayOverview();
+                case 2 -> statisticsManager.displayStadiumRankings();
+                case 0 -> inMenu = false;
+            }
+        }
     }
 }
