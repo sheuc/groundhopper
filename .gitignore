@@ -9,6 +9,9 @@ target/
 *.jar
 *.war
 
+# Personal data: the app creates these files itself on first run
+data/*.csv
+
 # Temporary and backup files written by FileManager
 data/*.tmp
 data/*.bak
