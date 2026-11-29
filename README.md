@@ -2,6 +2,8 @@
 
 A Java application that helps football fans track stadium visits, record matchday experiences, and explore their personal groundhopping history.
 
+**[Watch the demo video](https://drive.google.com/file/d/1i6BLGzsyjkckXR0rTvknOs_4w1iOysif/view?usp=sharing)**
+
 ## The Problem
 
 Football fans who enjoy visiting different stadiums often have no centralized way to organize their matchday experiences. Information about stadiums, matches, ratings, and personal memories can end up scattered across tickets, photos, notes, and spreadsheets. I built Groundhopper to bring all of this information together in one application while making it easier to track and analyze my groundhopping experiences.
