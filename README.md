@@ -14,11 +14,11 @@ Groundhopper keeps a personal database of football stadiums and the matches you 
 - Record matches attended: date, teams, competition, final score.
 - Rate each visit for atmosphere, stadium appearance, and overall experience (1-10), and add personal notes.
 - Search, filter, and sort your visit history.
-- View statistics: totals, average ratings, goals seen, most visited stadium, and a stadium ranking.
+- View statistics: totals, average ratings, goals seen, most visited stadium, a stadium ranking, and achievements to unlock (such as visiting 5 stadiums or watching football in 3 countries).
 
 ![System diagram](docs/system-diagram.svg)
 
-`Main` shows the menus and hands each choice to a manager class. `StadiumManager` and `VisitManager` own the data, `StatisticsManager` reads from both, and `FileManager` loads the CSV files at startup and saves them whenever something changes. Each visit points at a stadium by ID, so a stadium visited five times is stored once.
+`Main` shows the menus and hands each choice to a manager class. `StadiumManager` and `VisitManager` own the data, `StatisticsManager` and `AchievementManager` read from both, and `FileManager` loads the CSV files at startup and saves them whenever something changes. Each visit points at a stadium by ID, so a stadium visited five times is stored once.
 
 See the [System Design](docs/System-Diagram.md) and [Development Plan](docs/Development-Plan.md) for more detail.
 
@@ -157,6 +157,7 @@ The tests run in temporary folders, so they never change your own `data/` files.
 - [x] Add visit history, search, filtering, and sorting
 - [x] Generate groundhopping statistics
 - [x] Create stadium rankings
+- [x] Develop a groundhopping achievement system
 - [x] Add input validation, error handling, and automated tests
 - [ ] Export statistics to a file
 - [ ] Add a graphical interface

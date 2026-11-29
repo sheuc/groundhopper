@@ -60,6 +60,8 @@ public class TestRunner {
             runTest("Search, filters, and sorting", TestRunner::testSearchFilterSort);
             runTest("Statistics", TestRunner::testStatistics);
             runTest("Statistics with no data", TestRunner::testStatisticsEmpty);
+            runTest("Achievements", TestRunner::testAchievements);
+            runTest("Achievements with no data", TestRunner::testAchievementsEmpty);
             runTest("Full program: bad menu input", TestRunner::testProgramBadInput);
             runTest("Full program: input ends mid-prompt", TestRunner::testProgramEndOfInput);
             runTest("Full program: data survives a restart", TestRunner::testProgramRestart);
@@ -591,6 +593,68 @@ public class TestRunner {
     }
 
     // ===============================================================
+    // Achievement tests
+    // ===============================================================
+
+    private static AchievementManager.Achievement achievement(AchievementManager manager, String name) {
+        for (AchievementManager.Achievement achievement : manager.getAchievements()) {
+            if (achievement.name().equals(name)) {
+                return achievement;
+            }
+        }
+        throw new IllegalStateException("no achievement called " + name);
+    }
+
+    private static void testAchievements() {
+        // statsApp: 5 visits, 4 stadiums, 3 countries, 4 competitions, a 3-3 draw, a 10/10 rating, Camp Nou twice.
+        App app = statsApp(newDataDir());
+        AchievementManager manager = app.achievements;
+
+        check(achievement(manager, "First Whistle").isEarned(), "First Whistle is earned with a visit");
+        check(!achievement(manager, "Season Ticket").isEarned(), "Season Ticket needs 10 matches, only 5 recorded");
+        check(achievement(manager, "Season Ticket").progress() == 5, "Season Ticket progress is 5");
+        check(!achievement(manager, "Ground Collector").isEarned(), "Ground Collector needs 5 stadiums, only 4 visited");
+        check(achievement(manager, "Ground Collector").progress() == 4, "Ground Collector progress is 4");
+        check(achievement(manager, "Passport Stamp").isEarned(), "Passport Stamp is earned with 3 countries");
+        check(achievement(manager, "Cup Hunter").isEarned(), "Cup Hunter is earned with 4 competitions");
+        check(achievement(manager, "Welcome Back").isEarned(), "Welcome Back is earned (Camp Nou twice)");
+        check(achievement(manager, "Goal Fest").isEarned(), "Goal Fest is earned by the 3-3 draw");
+        check(achievement(manager, "Perfect Ten").isEarned(), "Perfect Ten is earned by a 10/10 visit");
+
+        String output = app.run(manager::displayAchievements);
+        check(output.contains("[x] First Whistle"), "earned achievements are ticked");
+        check(output.contains("[ ] Ground Collector") && output.contains("(4/5)"), "locked achievements show progress");
+        check(output.contains("6 of 9 achievements earned."), "summary counts earned achievements: " + output);
+
+        // Removing the only visit to a stadium takes the achievement away again, because nothing is stored.
+        app.visits.loadVisits(List.of(visit(1, 1, "2026-03-14", "Barcelona", "Sevilla", "La Liga", "0-0", 8, 8, 8, "")));
+        check(!achievement(manager, "Welcome Back").isEarned(), "Welcome Back is lost when only one visit is left");
+        check(!achievement(manager, "Goal Fest").isEarned(), "Goal Fest is lost without a high-scoring match");
+
+        // Scores that aren't two numbers are ignored instead of causing an error.
+        app.visits.loadVisits(List.of(visit(1, 1, "2026-03-14", "A", "B", "La Liga", "abc", 8, 8, 8, "")));
+        check(achievement(manager, "Goal Fest").progress() == 0, "an unreadable score counts as no goals");
+
+        // Same country and competition typed in different cases count once.
+        App cases = new App(newDataDir());
+        cases.stadiums.loadStadiums(List.of(stadium(1, "A", "X", "England", "", 1), stadium(2, "B", "Y", "england", "", 1)));
+        cases.visits.loadVisits(List.of(
+                visit(1, 1, "2026-01-01", "H1", "A1", "FA Cup", "1-0", 8, 8, 8, ""),
+                visit(2, 2, "2026-01-02", "H2", "A2", "fa cup", "1-0", 8, 8, 8, "")));
+        check(achievement(cases.achievements, "Passport Stamp").progress() == 1, "country names are compared ignoring case");
+        check(achievement(cases.achievements, "Cup Hunter").progress() == 1, "competition names are compared ignoring case");
+    }
+
+    private static void testAchievementsEmpty() {
+        App app = new App(newDataDir());
+        for (AchievementManager.Achievement achievement : app.achievements.getAchievements()) {
+            check(!achievement.isEarned() && achievement.progress() == 0, achievement.name() + " is locked with no visits");
+        }
+        String output = app.run(app.achievements::displayAchievements);
+        check(output.contains("0 of 9 achievements earned."), "summary says none are earned");
+    }
+
+    // ===============================================================
     // Whole-program tests (runs the real Main in a separate process)
     // ===============================================================
 
@@ -647,6 +711,7 @@ public class TestRunner {
         final StadiumManager stadiums = new StadiumManager(input);
         final VisitManager visits = new VisitManager(input, stadiums);
         final StatisticsManager stats = new StatisticsManager(stadiums, visits);
+        final AchievementManager achievements = new AchievementManager(stadiums, visits);
 
         App(Path dataDir) {
             files = new FileManager(dataDir);

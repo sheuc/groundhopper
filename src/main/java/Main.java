@@ -10,13 +10,15 @@ public class Main {
     private final StadiumManager stadiumManager;
     private final VisitManager visitManager;
     private final StatisticsManager statisticsManager;
+    private final AchievementManager achievementManager;
 
     public Main(InputHelper input, StadiumManager stadiumManager, VisitManager visitManager,
-                StatisticsManager statisticsManager) {
+                StatisticsManager statisticsManager, AchievementManager achievementManager) {
         this.input = input;
         this.stadiumManager = stadiumManager;
         this.visitManager = visitManager;
         this.statisticsManager = statisticsManager;
+        this.achievementManager = achievementManager;
     }
 
     public static void main(String[] args) {
@@ -42,7 +44,8 @@ public class Main {
         visitManager.setOnChange(() -> fileManager.saveVisits(visitManager.getVisits()));
 
         StatisticsManager statisticsManager = new StatisticsManager(stadiumManager, visitManager);
-        Main app = new Main(input, stadiumManager, visitManager, statisticsManager);
+        AchievementManager achievementManager = new AchievementManager(stadiumManager, visitManager);
+        Main app = new Main(input, stadiumManager, visitManager, statisticsManager, achievementManager);
         try {
             app.run();
         } catch (NoSuchElementException e) {
@@ -157,12 +160,14 @@ public class Main {
             System.out.println("--- Statistics ---");
             System.out.println("1. Overview");
             System.out.println("2. Stadium rankings");
+            System.out.println("3. Achievements");
             System.out.println("0. Back to main menu");
 
-            int choice = input.readIntInRange("Choose an option: ", 0, 2);
+            int choice = input.readIntInRange("Choose an option: ", 0, 3);
             switch (choice) {
                 case 1 -> statisticsManager.displayOverview();
                 case 2 -> statisticsManager.displayStadiumRankings();
+                case 3 -> achievementManager.displayAchievements();
                 case 0 -> inMenu = false;
             }
         }
