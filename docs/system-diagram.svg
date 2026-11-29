@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="520" fill="#ffffff"/>
+
+  <!-- User -->
+  <rect x="290" y="15" width="180" height="40" rx="6" fill="#f2f2f2" stroke="#444"/>
+  <text x="380" y="40" text-anchor="middle" font-weight="bold">User (terminal)</text>
+
+  <!-- Main -->
+  <rect x="270" y="95" width="220" height="50" rx="6" fill="#dbe9f7" stroke="#2b5d8a"/>
+  <text x="380" y="117" text-anchor="middle" font-weight="bold">Main</text>
+  <text x="380" y="134" text-anchor="middle" font-size="11">menus + wiring at startup</text>
+
+  <!-- Managers -->
+  <rect x="40" y="215" width="190" height="55" rx="6" fill="#dbe9f7" stroke="#2b5d8a"/>
+  <text x="135" y="238" text-anchor="middle" font-weight="bold">StadiumManager</text>
+  <text x="135" y="255" text-anchor="middle" font-size="11">add, search, edit, remove</text>
+
+  <rect x="285" y="215" width="190" height="55" rx="6" fill="#dbe9f7" stroke="#2b5d8a"/>
+  <text x="380" y="238" text-anchor="middle" font-weight="bold">VisitManager</text>
+  <text x="380" y="255" text-anchor="middle" font-size="11">record, filter, sort, edit</text>
+
+  <rect x="530" y="215" width="190" height="55" rx="6" fill="#dbe9f7" stroke="#2b5d8a"/>
+  <text x="625" y="238" text-anchor="middle" font-weight="bold">StatisticsManager</text>
+  <text x="625" y="255" text-anchor="middle" font-size="11">totals, averages, rankings</text>
+
+  <!-- InputHelper -->
+  <rect x="285" y="320" width="190" height="45" rx="6" fill="#fdf0d5" stroke="#9a6b00"/>
+  <text x="380" y="340" text-anchor="middle" font-weight="bold">InputHelper</text>
+  <text x="380" y="356" text-anchor="middle" font-size="11">validated prompts</text>
+
+  <!-- Models -->
+  <rect x="40" y="320" width="120" height="45" rx="6" fill="#e3f3e3" stroke="#3a7a3a"/>
+  <text x="100" y="347" text-anchor="middle" font-weight="bold">Stadium</text>
+  <rect x="190" y="320" width="70" height="45" rx="6" fill="#e3f3e3" stroke="#3a7a3a"/>
+  <text x="225" y="347" text-anchor="middle" font-weight="bold">Visit</text>
+
+  <!-- FileManager and files -->
+  <rect x="270" y="410" width="220" height="45" rx="6" fill="#dbe9f7" stroke="#2b5d8a"/>
+  <text x="380" y="430" text-anchor="middle" font-weight="bold">FileManager</text>
+  <text x="380" y="446" text-anchor="middle" font-size="11">load, validate, save CSV</text>
+
+  <rect x="520" y="395" width="170" height="30" rx="4" fill="#f2f2f2" stroke="#444"/>
+  <text x="605" y="415" text-anchor="middle">data/stadiums.csv</text>
+  <rect x="520" y="440" width="170" height="30" rx="4" fill="#f2f2f2" stroke="#444"/>
+  <text x="605" y="460" text-anchor="middle">data/visits.csv</text>
+
+  <!-- Arrows -->
+  <line x1="380" y1="55" x2="380" y2="93" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="330" y1="145" x2="150" y2="213" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="380" y1="145" x2="380" y2="213" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="430" y1="145" x2="610" y2="213" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Managers use InputHelper -->
+  <line x1="380" y1="270" x2="380" y2="318" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Managers hold models -->
+  <line x1="110" y1="270" x2="100" y2="318" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="270" x2="240" y2="318" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Visit manager looks up stadiums -->
+  <path d="M285,242 L250,242 L250,200 L135,200 L135,213" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="258" y="194" font-size="10" fill="#444">looks up stadiums</text>
+  <!-- Statistics reads both managers -->
+  <path d="M625,270 L625,300 L400,300 L400,272" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="520" y="294" font-size="10" fill="#444">reads visits + stadiums</text>
+
+  <!-- Save on change: managers -> FileManager via Main callbacks -->
+  <path d="M270,120 L15,120 L15,432 L268,432" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="22" y="112" font-size="10" fill="#444">load at startup, save after each change</text>
+  <line x1="492" y1="425" x2="518" y2="415" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="492" y1="440" x2="518" y2="455" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- Legend -->
+  <text x="40" y="487" font-size="11" fill="#444">Solid arrow: calls / owns</text>
+  <text x="40" y="503" font-size="11" fill="#444">Dashed arrow: lookup or callback</text>
+</svg>

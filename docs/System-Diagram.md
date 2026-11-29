@@ -2,12 +2,14 @@
 
 ## Application Architecture
 
-Groundhopper will be a Java terminal application that allows users to manage football stadiums and record their matchday experiences.
+Groundhopper is a Java terminal application that allows users to manage football stadiums and record their matchday experiences.
 
-The application will be divided into several main components:
+![System diagram](system-diagram.svg)
 
-- Terminal Menu: Displays available options and collects user input.
-- Main Application: Coordinates the different parts of the program.
+The application is divided into several main components:
+
+- Main: Shows the menus, wires the components together at startup, and sets up saving after every change.
+- Input Helper: Reads and validates everything the user types, re-asking until the input is valid.
 - Stadium Manager: Adds, searches, displays, and manages stadium information.
 - Visit Manager: Records and manages matches attended.
 - Statistics Manager: Calculates totals, averages, and other groundhopping statistics.
