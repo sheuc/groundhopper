@@ -178,7 +178,7 @@ public class StatisticsManager {
                 + stadiumName(best) + " (" + best.getMatchDate() + "), overall "
                 + best.getOverallRating() + "/10");
         printRow("  Most visited stadium:", mostVisitedStadium());
-        printRow("  Most seen team:", mostFrequent(teamCounts, "match(es)"));
+        printRow("  Most seen team:", mostFrequent(teamCounts, "team", "match(es)"));
         printRow("  Largest stadium visited:", largestStadiumVisited());
 
         if (scoredMatches > 0) {
@@ -296,13 +296,13 @@ public class StatisticsManager {
     }
 
     /** Names the key with the highest count, or says there is none if everything appears once. */
-    private String mostFrequent(Map<String, Integer> counts, String unit) {
+    private String mostFrequent(Map<String, Integer> counts, String noun, String unit) {
         int most = 0;
         for (int count : counts.values()) {
             most = Math.max(most, count);
         }
         if (most < 2) {
-            return "none (each team seen once)";
+            return "none (each " + noun + " seen once)";
         }
         List<String> names = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : counts.entrySet()) {

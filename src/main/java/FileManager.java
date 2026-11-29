@@ -310,7 +310,7 @@ public class FileManager {
         }
         try {
             String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
-            if (text.startsWith("﻿")) {
+            if (text.startsWith("\uFEFF")) {
                 text = text.substring(1); // Excel adds a byte-order mark to "CSV UTF-8" files.
             }
             return text.lines().toList();

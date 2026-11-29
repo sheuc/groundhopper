@@ -9,6 +9,9 @@ import java.util.function.IntPredicate;
  * editing, and removing them.
  */
 public class StadiumManager {
+    // Real IDs start at 1, so this means "don't exclude any stadium" in the duplicate check.
+    private static final int NO_STADIUM_ID = -1;
+
     private final List<Stadium> stadiums = new ArrayList<>();
     private final InputHelper input;
     private int nextStadiumId = 1;
@@ -65,7 +68,7 @@ public class StadiumManager {
         String name = input.readRequired("Stadium name: ");
         String city = input.readRequired("City: ");
 
-        if (isDuplicate(name, city, -1)) {
+        if (isDuplicate(name, city, NO_STADIUM_ID)) {
             System.out.println("A stadium named \"" + name + "\" in " + city + " already exists. Nothing was added.");
             return;
         }

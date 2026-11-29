@@ -342,6 +342,7 @@ public class VisitManager {
         }
     }
 
+    // Loading drops visits with a missing stadium, so null shouldn't happen; this just keeps the table from crashing.
     private String stadiumNameFor(Visit visit) {
         Stadium stadium = stadiumManager.findById(visit.getStadiumId());
         return stadium == null ? "(unknown stadium)" : stadium.getName();
