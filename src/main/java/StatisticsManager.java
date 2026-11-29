@@ -329,7 +329,7 @@ public class StatisticsManager {
     }
 
     /** Turns "2-1" into {2, 1}. Returns null if the score isn't two whole numbers. */
-    private int[] parseScore(String score) {
+    static int[] parseScore(String score) {
         String[] parts = score.trim().split("-");
         if (parts.length != 2) {
             return null;

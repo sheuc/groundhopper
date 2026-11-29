@@ -13,6 +13,7 @@ The application is divided into several main components:
 - Stadium Manager: Adds, searches, displays, and manages stadium information.
 - Visit Manager: Records and manages matches attended.
 - Statistics Manager: Calculates totals, averages, and other groundhopping statistics.
+- Achievement Manager: Works out which achievements are earned from the visit history. Nothing extra is stored.
 - File Manager: Saves and loads information from CSV files.
 
 ## Data Organization
