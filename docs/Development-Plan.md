@@ -82,6 +82,10 @@ Groundhopper/
                 VisitManager.java
                 StatisticsManager.java
                 FileManager.java
+                InputHelper.java
+        test/
+            java/
+                TestRunner.java
     data/
         stadiums.csv
         visits.csv
@@ -274,16 +278,16 @@ Each milestone should represent a meaningful improvement and should generally re
 
 ### Milestone 9: Validation and Testing
 
-- [ ] Validate required stadium information.
-- [ ] Validate dates.
-- [ ] Validate rating values between 1 and 10.
-- [ ] Prevent visits from referencing nonexistent stadiums.
-- [ ] Handle invalid menu input.
-- [ ] Test empty data files.
-- [ ] Test duplicate entries.
-- [ ] Test saving and loading.
-- [ ] Test editing and deleting records.
-- [ ] Fix identified bugs.
+- [x] Validate required stadium information.
+- [x] Validate dates.
+- [x] Validate rating values between 1 and 10.
+- [x] Prevent visits from referencing nonexistent stadiums.
+- [x] Handle invalid menu input.
+- [x] Test empty data files.
+- [x] Test duplicate entries.
+- [x] Test saving and loading.
+- [x] Test editing and deleting records.
+- [x] Fix identified bugs.
 
 ### Milestone 10: Final Polish
 

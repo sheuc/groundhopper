@@ -59,11 +59,18 @@ public class FileManager {
         Set<Integer> usedIds = new HashSet<>();
         List<String> lines = readLines(stadiumsFile);
         int skipped = 0;
+        boolean headerChecked = false;
 
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i);
-            if (line.isBlank() || (i == 0 && line.startsWith("stadiumId"))) {
+            if (line.isBlank()) {
                 continue;
+            }
+            if (!headerChecked) { // The first non-blank line is the header row.
+                headerChecked = true;
+                if (line.startsWith("stadiumId")) {
+                    continue;
+                }
             }
             try {
                 Stadium stadium = parseStadium(parseCsvLine(line));
@@ -88,11 +95,18 @@ public class FileManager {
         Set<Integer> usedIds = new HashSet<>();
         List<String> lines = readLines(visitsFile);
         int skipped = 0;
+        boolean headerChecked = false;
 
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i);
-            if (line.isBlank() || (i == 0 && line.startsWith("visitId"))) {
+            if (line.isBlank()) {
                 continue;
+            }
+            if (!headerChecked) { // The first non-blank line is the header row.
+                headerChecked = true;
+                if (line.startsWith("visitId")) {
+                    continue;
+                }
             }
             try {
                 Visit visit = parseVisit(parseCsvLine(line), knownStadiumIds);

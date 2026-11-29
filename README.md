@@ -43,6 +43,17 @@ Groundhopper will run through a terminal-based menu where users can manage stadi
 
 Usage instructions and examples will be added once the application is functional.
 
+## Running the Tests
+
+The test suite uses only the Java standard library. From the project folder:
+
+```bash
+javac -d out src/main/java/*.java src/test/java/*.java
+java -cp out TestRunner
+```
+
+The tests run in temporary folders, so they never change your own `data/` files.
+
 ## Roadmap
 
 - Build stadium management system

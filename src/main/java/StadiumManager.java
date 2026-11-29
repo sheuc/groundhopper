@@ -77,7 +77,7 @@ public class StadiumManager {
         Stadium stadium = new Stadium(nextStadiumId++, name, city, country, homeClub, capacity);
         stadiums.add(stadium);
         onChange.run();
-        System.out.println("Added" + stadium.getName() + " (ID " + stadium.getStadiumId() + ").");
+        System.out.println("Added " + stadium.getName() + " (ID " + stadium.getStadiumId() + ").");
     }
 
     public void displayAllStadiums() {
@@ -132,7 +132,9 @@ public class StadiumManager {
         }
 
         String country = input.readTextOrKeep("Country", stadium.getCountry());
-        String homeClub = input.readTextOrKeep("Home club", stadium.getHomeClub());
+        String clubLabel = stadium.getHomeClub().isEmpty() ? "none" : stadium.getHomeClub();
+        String clubInput = input.readOptional("Home club [" + clubLabel + "] (Enter keeps, - clears): ");
+        String homeClub = clubInput.isEmpty() ? stadium.getHomeClub() : clubInput.equals("-") ? "" : clubInput;
         int capacity = input.readNonNegativeIntOrKeep("Capacity", stadium.getCapacity());
 
         // Only apply the changes once every value has been validated.
@@ -142,7 +144,7 @@ public class StadiumManager {
         stadium.setHomeClub(homeClub);
         stadium.setCapacity(capacity);
         onChange.run();
-        System.out.println("Updated" + stadium.getName() + ".");
+        System.out.println("Updated " + stadium.getName() + ".");
     }
 
     public void removeStadium() {
@@ -162,7 +164,7 @@ public class StadiumManager {
         if (input.readYesNo("Remove " + stadium.getName() + " (" + stadium.getCity() + ")?")) {
             stadiums.remove(stadium);
             onChange.run();
-            System.out.println("Removed" + stadium.getName() + ".");
+            System.out.println("Removed " + stadium.getName() + ".");
         } else {
             System.out.println("Cancelled. Nothing was removed.");
         }
